@@ -2,12 +2,16 @@ import { onCLS, onFCP, onINP, onLCP, onTTFB } from "web-vitals";
 
 export const startVitals = (state, { markDirty }) => {
   const report = ({ name, value }) => {
-    state.eng.vit[name] = name === "CLS" ? Math.round(value * 1000) / 1000 : Math.round(value);
+    const normalized = name === "CLS" ? Math.round(value * 1000) / 1000 : Math.round(value);
+    // web-vitals emits provisional values before the page is hidden. Keep the
+    // latest value, rather than whichever callback happened to arrive first.
+    state.eng.vit[name] = normalized;
     markDirty();
   };
-  onLCP(report);
-  onCLS(report);
-  onINP(report);
-  onFCP(report);
-  onTTFB(report);
+  const opts = { reportAllChanges: true };
+  onLCP(report, opts);
+  onCLS(report, opts);
+  onINP(report, opts);
+  onFCP(report, opts);
+  onTTFB(report, opts);
 };

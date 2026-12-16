@@ -22,7 +22,7 @@ import { PaletteHint } from "@/components/palette/PaletteHint";
 
 // Loaded on demand so the animation runtime stays out of the initial bundle.
 const loadMotionFeatures = () =>
-  import("framer-motion").then((mod) => mod.domMax);
+  import("framer-motion").then((mod) => mod.domAnimation);
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&

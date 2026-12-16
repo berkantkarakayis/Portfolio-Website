@@ -35,15 +35,6 @@ export const SplineScene = ({ onReady, paused = false }) => {
     else app.play?.();
   }, [paused, ready]);
 
-  // Release the WebGL context when the hero unmounts.
-  useEffect(
-    () => () => {
-      appRef.current?.dispose?.();
-      appRef.current = null;
-    },
-    [],
-  );
-
   return (
     <div className="absolute inset-0 h-full w-full" aria-hidden="true">
       <Suspense fallback={null}>

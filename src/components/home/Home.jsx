@@ -18,6 +18,7 @@ import { CountUp } from "@/components/ui/CountUp";
 import { scrollToSection } from "@/hooks/useActiveSection";
 import { PALETTE_OPEN_EVENT } from "@/components/palette/events";
 import { useShortcutLabel } from "@/components/palette/useShortcutLabel";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 const shapeOne = "/assets/shape-1.webp";
 const shapeTwo = "/assets/shape-2.webp";
@@ -33,6 +34,7 @@ const Home = ({ introDone }) => {
   const t = useTranslations("hero");
   const tc = useTranslations("common");
   const shortcut = useShortcutLabel();
+  const prefersLightScene = useMediaQuery("(min-width: 768px) and (pointer: fine)");
   // The card starts on its back face (the portrait); the first press reveals the
   // 3D scene, and the heavy Spline runtime is only requested at that moment.
   const [flipped, setFlipped] = useState(true);
@@ -183,7 +185,7 @@ const Home = ({ introDone }) => {
                     sizes="(min-width: 1024px) 45vw, 90vw"
                     priority
                   />
-                  {showSpline && (
+                  {showSpline && prefersLightScene && (
                     <SplineScene onReady={handleSplineReady} paused={flipped} />
                   )}
                   <span
