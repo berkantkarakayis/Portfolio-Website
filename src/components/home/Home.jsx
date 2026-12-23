@@ -24,9 +24,9 @@ const shapeOne = "/assets/shape-1.webp";
 const shapeTwo = "/assets/shape-2.webp";
 const profileImg = "/assets/profile-img.webp";
 
-const reveal = (introDone, delay) => ({
-  className: `opacity-0 translate-y-5 ${introDone ? "animate-home-reveal" : ""}`,
-  style: { animationDelay: `${delay}s` },
+const reveal = () => ({
+  // Keep the hero visible in the server HTML so paint does not wait for hydration.
+  className: "",
 });
 
 const Home = ({ introDone }) => {
@@ -44,6 +44,11 @@ const Home = ({ introDone }) => {
   const [toggleUsed, setToggleUsed] = useState(false);
 
   const handleSplineReady = useCallback(() => setSplineReady(true), []);
+  const handleSplineFailure = useCallback(() => {
+    setSplineReady(false);
+    setSplineRequested(false);
+    setFlipped(true);
+  }, []);
 
   const showSpline = introDone && splineRequested;
 
@@ -162,10 +167,7 @@ const Home = ({ introDone }) => {
 
           {/* -------- Visual -------- */}
           <div
-            className={`relative mx-auto w-full max-w-md opacity-0 translate-y-6 scale-105 blur-sm max-lg:mb-10 sm:max-w-lg lg:w-1/2 lg:max-w-2xl ${
-              introDone ? "animate-home-reveal-pop" : ""
-            }`}
-            style={{ animationDelay: "0.4s" }}
+            className="relative mx-auto w-full max-w-md max-lg:mb-10 sm:max-w-lg lg:w-1/2 lg:max-w-2xl"
           >
             <div className="hero-flip relative z-10 aspect-square w-full">
               <div
@@ -173,7 +175,7 @@ const Home = ({ introDone }) => {
               >
                 {/* Front: the 3D scene, with the portrait as its poster. */}
                 <div className="hero-flip__face overflow-hidden rounded-full bg-primary shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)]">
-                  <Image
+                  {splineRequested && <Image
                     src={profileImg}
                     alt=""
                     aria-hidden="true"
@@ -183,10 +185,10 @@ const Home = ({ introDone }) => {
                     width={1570}
                     height={1448}
                     sizes="(min-width: 1024px) 45vw, 90vw"
-                    priority
-                  />
+                    loading="eager"
+                  />}
                   {showSpline && prefersLightScene && (
-                    <SplineScene onReady={handleSplineReady} paused={flipped} />
+                    <SplineScene onReady={handleSplineReady} onFailure={handleSplineFailure} paused={flipped} />
                   )}
                   <span
                     className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-white/20"
@@ -199,6 +201,7 @@ const Home = ({ introDone }) => {
                   <Image
                     src={profileImg}
                     alt={t("portraitAlt")}
+                    priority
                     className="absolute inset-x-0 bottom-0 mx-auto h-[92%] w-auto object-contain object-bottom"
                     width={1570}
                     height={1448}

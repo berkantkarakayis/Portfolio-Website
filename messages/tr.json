@@ -233,9 +233,9 @@
         "location": "Malta · Uzaktan",
         "summary": "Çok markalı bir iGaming platformu için oyun motoru, multiplayer sunucular ve canlı spor grafikleri.",
         "highlights": [
-          "70'ten fazla üretim casino oyununun üzerinde çalıştığı ortak HTML5 Canvas motorunu geliştirdim ve bakımını yapıyorum. Render, animasyon, asset yükleme, ses ve UI durumu yeniden kullanılabilir modüller; yeni bir oyun çoğunlukla konfigürasyondan ibaret.",
+          "70'ten fazla üretim casino oyununun üzerinde çalıştığı ortak HTML5 Canvas motorunu geliştirdim ve bakımını yaptım. Render, animasyon, asset yükleme, ses ve UI durumu yeniden kullanılabilir modüller; yeni bir oyun çoğunlukla konfigürasyondan ibaret.",
           "Oyuncuların her sonucu doğrulayabilmesi için provably fair RNG (seed ve nonce ile HMAC-SHA256) ve oyun başına ayarlanabilir RTP matematiği uyguladım.",
-          "Gerçek zamanlı multiplayer oyun sunucularının (Node.js + WebSocket) sahibiyim: sunucu otoriteli durum, bağlantısı kopan oyuncular için reconnect-and-resume ve idempotent cüzdan settlement'ı.",
+          "Gerçek zamanlı multiplayer oyun sunucularının (Node.js + WebSocket) sorumluluğunu üstlendim: sunucu otoriteli durum, bağlantısı kopan oyuncular için reconnect-and-resume ve idempotent cüzdan settlement'ı.",
           "6 spor için TV yayınlarında canlı maç grafikleri render eden LiveTracker platformunu tasarladım. Olaylar socket.io ve instance'lar arası Redis pub/sub ile akıyor, kopmadan sonra yaklaşık bir saniyede yetişiyor.",
           "Mikroservis casino platformunda çalıştım: Fastify API gateway, servisler arası gRPC, Kafka ve RabbitMQ olayları, ClickHouse analitiği, JWT / OAuth 2.0 / 2FA giriş güvenliği ve Docker dağıtımları.",
           "Redux Toolkit, TanStack Query, i18next ve framer-motion kullanarak rol bazlı erişimli, config-driven, çok markalı React + TypeScript arayüzleri geliştirdim.",
@@ -423,35 +423,35 @@
     "services": {
       "frontend": {
         "kicker": "Frontend",
-        "title": "Ölçeklenen ürün arayüzleri",
-        "description": "TypeScript, Tailwind ve framer-motion ile React / Next.js uygulamaları. Çok markalı temalandırma, i18n, rol bazlı erişim ve onları hızlı tutan performans çalışması.",
+        "title": "Web arayüzleri",
+        "description": "React, Next.js ve TypeScript ile bileşen sistemlerinden yönetim panellerine kadar duyarlı ve erişilebilir web arayüzleri geliştiriyorum.",
         "points": [
-          "Tasarım sistemi ve bileşen kütüphaneleri",
-          "Config-driven çok markalı arayüzler",
-          "Panolar ve admin panelleri",
+          "Duyarlı web siteleri ve uygulamalar",
+          "Yeniden kullanılabilir bileşenler ve tasarım sistemleri",
+          "Panolar ve yönetim panelleri",
           "Performans ve erişilebilirlik iyileştirmeleri"
         ]
       },
-      "realtime": {
-        "kicker": "Backend & Gerçek Zamanlı",
-        "title": "Canlı veri, doğru şekilde",
-        "description": "Fastify veya Express ile Node.js servisleri, WebSocket fan-out, Redis pub/sub ve idempotent yazımlar. Kararsız bağlantılar ve yüksek eşzamanlılık için tasarlandı.",
+      "fullstack": {
+        "kicker": "Full Stack",
+        "title": "Uçtan uca geliştirme",
+        "description": "Arayüzleri güvenli API'ler, veritabanları ve dağıtım süreçleriyle birleştiren uçtan uca web uygulamaları geliştiriyorum.",
         "points": [
-          "WebSocket / socket.io sunucuları",
-          "OpenAPI dokümantasyonlu REST ve gRPC API'ler",
-          "Kimlik doğrulama: JWT, OAuth 2.0, 2FA",
-          "Docker, nginx, CI/CD dağıtımları"
+          "Frontend ve backend geliştirme",
+          "REST API ve veritabanı entegrasyonu",
+          "Kimlik doğrulama ve erişim kontrolü",
+          "Dağıtım ve CI/CD kurulumu"
         ]
       },
-      "games": {
-        "kicker": "Oyun & Mobil",
-        "title": "Motorlar, oyunlar ve uygulamalar",
-        "description": "Provably fair RNG'li HTML5 Canvas oyun motorları ve casino oyunları; ayrıca konseptten mağaza yayınına React Native (Expo) ve native Swift uygulamaları.",
+      "maintenance": {
+        "kicker": "Bakım ve Onarım",
+        "title": "Web sitesi bakım ve onarımı",
+        "description": "Mevcut web siteleri ve uygulamalar için hata düzeltme, güncelleme ve performans iyileştirmelerini kapsayan teknik destek sağlıyorum.",
         "points": [
-          "Canvas / WebGL oyun geliştirme",
-          "Provably fair RNG ve RTP matematiği",
-          "React Native (Expo) uygulamaları",
-          "Swift ile native iOS ve macOS"
+          "Hata tespiti ve düzeltme",
+          "Bağımlılık ve güvenlik güncellemeleri",
+          "Performans sorunlarının giderilmesi",
+          "Düzenli bakım ve teknik destek"
         ]
       }
     },

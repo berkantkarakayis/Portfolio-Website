@@ -23,8 +23,9 @@ const shapeOne = "/assets/shape-1.webp";
 const useMonthYear = () => {
   const format = useFormatter();
   return (iso) => {
-    const [year, month] = iso.split("-").map(Number);
-    return format.dateTime(new Date(Date.UTC(year, month - 1, 1)), {
+    const [year, month, day] = iso.split("-").map(Number);
+    return format.dateTime(new Date(Date.UTC(year, month - 1, day || 1)), {
+      ...(day ? { day: "numeric" } : {}),
       month: "short",
       year: "numeric",
     });

@@ -60,11 +60,21 @@ const CONTENT_KEYS = [
   "engagementModels",
 ];
 
+// The messages object is immutable for a locale. Share the localized data across
+// components so each hook does not traverse the entire portfolio on hydration.
+const contentCache = new WeakMap();
+const EMPTY_OVERLAY = {};
+
 /** All Data.jsx exports, localized with the `data` namespace of the messages. */
-export const getContent = (overlay = {}) =>
-  Object.fromEntries(
+export const getContent = (overlay = EMPTY_OVERLAY) => {
+  const cached = contentCache.get(overlay);
+  if (cached) return cached;
+  const content = Object.fromEntries(
     CONTENT_KEYS.map((key) => [key, localize(data[key], overlay?.[key])]),
   );
+  contentCache.set(overlay, content);
+  return content;
+};
 
 /** Client hook: localized content, memoised so array identities stay stable. */
 export const useContent = () => {

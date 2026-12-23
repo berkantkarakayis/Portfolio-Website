@@ -6,6 +6,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const CACHE_TTL_SEC = 60;
+const CACHE_VERSION = "v2";
 
 export const GET = withAuth(async (request, { store }) => {
   const url = new URL(request.url);
@@ -13,7 +14,7 @@ export const GET = withAuth(async (request, { store }) => {
   const fresh = url.searchParams.get("fresh") === "1";
 
   if (!fresh) {
-    const cached = await store.getCache(`stats:${range}`);
+    const cached = await store.getCache(`stats:${CACHE_VERSION}:${range}`);
     if (cached) return json({ ok: true, cached: true, ...cached });
   }
 
@@ -30,6 +31,6 @@ export const GET = withAuth(async (request, { store }) => {
     liveNow: liveSids.length,
     botsToday: Number(bots) || 0,
   };
-  await store.setCache(`stats:${range}`, stats, CACHE_TTL_SEC).catch(() => {});
+  await store.setCache(`stats:${CACHE_VERSION}:${range}`, stats, CACHE_TTL_SEC).catch(() => {});
   return json({ ok: true, cached: false, ...stats });
 });

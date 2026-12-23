@@ -1,5 +1,10 @@
 const MAX_ERRORS = 10;
 
+// Browser extensions can inject scripts into the page and emit errors on window.
+// Only exclude errors when their source identifies an extension.
+const isExtensionSource = (source) =>
+  /(?:chrome-extension|moz-extension|safari-web-extension|safari-extension):\/\//i.test(String(source ?? ""));
+
 const hash = (input) => {
   let h = 5381;
   for (let i = 0; i < input.length; i += 1) h = ((h << 5) + h + input.charCodeAt(i)) | 0;
@@ -18,9 +23,13 @@ export const startErrors = (state, { track, markDirty }) => {
     markDirty();
   };
 
-  const onError = (event) => record(event.message, event.error?.stack);
+  const onError = (event) => {
+    if (isExtensionSource(event.filename) || isExtensionSource(event.error?.stack)) return;
+    record(event.message, event.error?.stack);
+  };
   const onRejection = (event) => {
     const reason = event.reason;
+    if (isExtensionSource(reason?.stack)) return;
     record(reason?.message ?? String(reason), reason?.stack);
   };
 

@@ -10,6 +10,7 @@ import {
   LuContainer,
   LuRadio,
   LuSparkles,
+  LuWrench,
 } from "react-icons/lu";
 import {
   FaGithub,
@@ -27,6 +28,7 @@ const groupIcons = {
   container: LuContainer,
   radio: LuRadio,
   sparkles: LuSparkles,
+  wrench: LuWrench,
 };
 
 const socialIcons = {

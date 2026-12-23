@@ -9,6 +9,7 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.js");
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  deploymentId: process.env.VERCEL_DEPLOYMENT_ID || undefined,
   turbopack: { root },
   images: { formats: ["image/avif", "image/webp"] },
 };

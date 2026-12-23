@@ -1,4 +1,5 @@
 import { dayKey } from "./server-utils";
+import { errorCategory } from "./errorCategory";
 
 const TOP = 50;
 
@@ -139,9 +140,12 @@ export const aggregate = (sessions, { range, days, now = Date.now() }) => {
       if (vitals[name] && Number.isFinite(value)) vitals[name].push(value);
     }
     for (const err of s.eng?.errs ?? []) {
-      const entry = errors.get(err.h) ?? { h: err.h, m: err.m, n: 0, sessions: 0 };
+      const entry = errors.get(err.h) ?? {
+        h: err.h, m: err.m, category: errorCategory(err.m), n: 0, sessions: 0, lastSessionAt: 0,
+      };
       entry.n += err.n ?? 1;
       entry.sessions += 1;
+      entry.lastSessionAt = Math.max(entry.lastSessionAt, s.t1 ?? s.t0 ?? 0);
       errors.set(err.h, entry);
     }
   }
@@ -192,7 +196,8 @@ export const aggregate = (sessions, { range, days, now = Date.now() }) => {
         { p75: percentile(values, 0.75), n: values.length },
       ]),
     ),
-    errors: [...errors.values()].sort((a, b) => b.n - a.n).slice(0, 30),
+    errors: [...errors.values()].filter((e) => e.category === "app").sort((a, b) => b.n - a.n).slice(0, 30),
+    diagnosticErrors: [...errors.values()].filter((e) => e.category !== "app").sort((a, b) => b.n - a.n).slice(0, 30),
   };
 };
 

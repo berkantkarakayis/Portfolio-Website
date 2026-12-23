@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { m, useScroll, useSpring } from "framer-motion";
+import { m } from "framer-motion";
 import { BsSun, BsMoon } from "react-icons/bs";
 import { LuSearch } from "react-icons/lu";
 import { useTranslations } from "next-intl";
@@ -44,13 +44,6 @@ const Header = ({ introDone, logoRef }) => {
 
   const sectionIds = useMemo(() => links.map((l) => l.path), []);
   const activeLink = useActiveSection(sectionIds, "home");
-
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 24,
-    mass: 0.3,
-  });
 
   /* ---------------- theme ---------------- */
   const applyTheme = (next) => {
@@ -151,9 +144,8 @@ const Header = ({ introDone, logoRef }) => {
         scrolled ? "header--solid py-3" : "py-5 lg:py-7"
       }`}
     >
-      <m.span
-        className="pointer-events-none absolute left-0 top-0 h-[2px] w-full origin-left bg-primary"
-        style={{ scaleX: progress }}
+      <span
+        className="page-scroll-progress pointer-events-none absolute left-0 top-0 h-[2px] w-full origin-left bg-primary"
         aria-hidden="true"
       />
 

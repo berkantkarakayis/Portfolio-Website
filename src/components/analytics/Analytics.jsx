@@ -13,6 +13,8 @@ export const Analytics = () => {
     import("@/lib/analytics").then((mod) => {
       if (cancelled || !mod.shouldTrack()) return;
       stop = mod.startAnalytics();
+    }).catch(() => {
+      // Analytics must not interrupt the page if its chunk is unavailable.
     });
     return () => {
       cancelled = true;

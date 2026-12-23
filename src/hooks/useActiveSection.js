@@ -10,10 +10,10 @@ export const useActiveSection = (ids, fallback = ids[0]) => {
   const [active, setActive] = useState(fallback);
 
   useEffect(() => {
-    let raf = 0;
+    let timer = 0;
 
     const compute = () => {
-      raf = 0;
+      timer = 0;
       const line = window.innerHeight * 0.4;
       let current = fallback;
 
@@ -33,7 +33,8 @@ export const useActiveSection = (ids, fallback = ids[0]) => {
     };
 
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(compute);
+      // Avoid measuring every section on every animation frame while scrolling.
+      if (!timer) timer = window.setTimeout(compute, 150);
     };
 
     compute();
@@ -42,7 +43,7 @@ export const useActiveSection = (ids, fallback = ids[0]) => {
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
+      if (timer) clearTimeout(timer);
     };
   }, [ids, fallback]);
 

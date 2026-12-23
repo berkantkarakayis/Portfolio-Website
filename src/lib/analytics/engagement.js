@@ -11,12 +11,12 @@ export const startEngagement = (state, { track, markDirty }) => {
   let current = null;
   let lastInput = Date.now();
   let lastTick = Date.now();
-  let raf = 0;
+  let timer = 0;
 
   const sections = () => document.querySelectorAll("section[id]");
 
   const computeSection = () => {
-    raf = 0;
+    timer = 0;
     const line = window.innerHeight * ACTIVE_LINE;
     let next = null;
     for (const el of sections()) {
@@ -39,11 +39,13 @@ export const startEngagement = (state, { track, markDirty }) => {
   };
 
   const schedule = () => {
-    if (!raf) raf = requestAnimationFrame(computeSection);
+    // Section geometry does not need to be measured on every scroll frame.
+    if (!timer) timer = window.setTimeout(computeSection, 200);
   };
 
   const onInput = () => {
-    lastInput = Date.now();
+    const now = Date.now();
+    if (now - lastInput >= 1000) lastInput = now;
   };
 
   const tick = () => {
@@ -84,6 +86,6 @@ export const startEngagement = (state, { track, markDirty }) => {
     window.removeEventListener("resize", schedule);
     document.removeEventListener("visibilitychange", onVisibility);
     clearInterval(interval);
-    if (raf) cancelAnimationFrame(raf);
+    if (timer) clearTimeout(timer);
   };
 };

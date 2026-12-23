@@ -296,7 +296,7 @@ export const Dashboard = ({ label, onHide, onExit, onLogout }) => {
               <Vitals vitals={stats.vitals} />
 
               <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
-                <Errors errors={stats.errors} />
+              <Errors errors={stats.errors} diagnostics={stats.diagnosticErrors} />
                 <Live auto={auto} onSelect={setSelected} />
               </div>
 

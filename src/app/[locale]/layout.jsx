@@ -1,5 +1,5 @@
 import "../globals.css";
-import { Caveat, Jost } from "next/font/google";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -9,19 +9,20 @@ import { TIME_ZONE } from "@/i18n/request";
 import { ClientProvider } from "@/i18n/ClientProvider";
 import { getContent } from "@/i18n/content";
 import { Analytics } from "@/components/analytics/Analytics";
+import { ChunkRecovery } from "@/components/analytics/ChunkRecovery";
 
-// Self-hosted at build time: no render-blocking request to fonts.googleapis.com.
-// latin-ext covers Turkish glyphs (ş, ğ, İ, ı) in both languages.
-const jost = Jost({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "600", "700"], // 500 was used once; two fewer font files to download
+// Local variable fonts include the Turkish glyphs and work without network access.
+const jost = localFont({
+  src: "../../../public/assets/fonts/Jost.woff2",
+  weight: "100 900",
   display: "swap",
   variable: "--font-jost",
 });
 
-const caveat = Caveat({
-  subsets: ["latin", "latin-ext"],
-  weight: ["700"],
+const caveat = localFont({
+  src: "../../../public/assets/fonts/Caveat-700.woff2",
+  weight: "700",
+  preload: false,
   display: "swap",
   variable: "--font-caveat",
 });
@@ -115,7 +116,6 @@ const buildJsonLd = ({ description, role }) => ({
     addressLocality: "Istanbul",
     addressCountry: "TR",
   },
-  worksFor: { "@type": "Organization", name: "Pixupplay" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Namık Kemal University" },
   knowsAbout: [
     "React",
@@ -159,16 +159,17 @@ export default async function LocaleLayout({ children, params }) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body suppressHydrationWarning>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
-      </head>
-      <body className="grain" suppressHydrationWarning>
         <ClientProvider locale={locale} messages={messages} timeZone={TIME_ZONE}>
           {children}
         </ClientProvider>
         <Analytics />
+        <ChunkRecovery locale={locale} />
       </body>
     </html>
   );

@@ -26,17 +26,11 @@ export const PaletteTrigger = () => {
       }
     };
     const onOpen = () => arm();
-    // Warm the chunk when the browser is idle so the first open feels instant.
-    const idle = window.requestIdleCallback
-      ? window.requestIdleCallback(() => import("./CommandPalette"), { timeout: 4000 })
-      : setTimeout(() => import("./CommandPalette"), 3000);
     window.addEventListener("keydown", onKey);
     window.addEventListener(PALETTE_OPEN_EVENT, onOpen);
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener(PALETTE_OPEN_EVENT, onOpen);
-      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
-      else clearTimeout(idle);
     };
   }, [wanted]);
 
